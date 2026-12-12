@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>HR Analytics Dashboard</title>
+
+</head>
+
+<body>
+
+    <h1>HR Analytics Dashboard</h1>
+
+    <h2>Final Model Performance</h2>
+
+    {% if metrics %}
+
+        <p>Model: {{ metrics.get('Model', 'N/A') }}</p>
+
+        <p>Accuracy: {{ "%.4f"|format(metrics.get('Accuracy', 0)) }}</p>
+
+        <p>Precision: {{ "%.4f"|format(metrics.get('Precision', 0)) }}</p>
+
+        <p>Recall: {{ "%.4f"|format(metrics.get('Recall', 0)) }}</p>
+
+        <p>F1 Score: {{ "%.4f"|format(metrics.get('F1 Score', 0)) }}</p>
+
+        <p>AUC-ROC: {{ "%.4f"|format(metrics.get('AUC-ROC', 0)) }}</p>
+
+    {% else %}
+
+        <p>Performance metrics are not available.</p>
+
+    {% endif %}
+
+    <h2>Visualizations</h2>
+
+    {% for image in [
+        '04_accuracy_comparison.png',
+        '05_precision_recall_f1.png',
+        '08_roc_curve.png',
+        '09_correlation_heatmap.png',
+        '10_feature_importance.png',
+        '11_learning_curve.png'
+    ] %}
+
+        <h3>{{ image.replace('_', ' ') }}</h3>
+
+        <img
+            src="{{ url_for('static', filename='images/' + image) }}"
+            width="650"
+        >
+
+    {% endfor %}
+
+    <a href="/">Home</a>
+
+</body>
+
+</html>

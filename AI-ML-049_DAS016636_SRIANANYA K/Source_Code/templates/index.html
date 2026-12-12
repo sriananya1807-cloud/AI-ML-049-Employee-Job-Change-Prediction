@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Employee Prediction System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Job Change Prediction</h1>
+
+    <p>Enter employee details to predict job-change tendency.</p>
+
+    <form action="/predict" method="POST">
+
+        {% for field in [
+            'city',
+            'city_development_index',
+            'gender',
+            'relevent_experience',
+            'enrolled_university',
+            'education_level',
+            'major_discipline',
+            'experience',
+            'company_size',
+            'company_type',
+            'last_new_job',
+            'training_hours'
+        ] %}
+
+            <label>{{ field.replace('_', ' ').title() }}</label>
+
+            <input
+                type="text"
+                name="{{ field }}"
+                required
+            >
+
+        {% endfor %}
+
+        <button type="submit">
+            Predict Employee
+        </button>
+
+    </form>
+
+    <div class="links">
+
+        <a href="/batch">Batch Prediction</a>
+
+        <a href="/report">HR Analytics Report</a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

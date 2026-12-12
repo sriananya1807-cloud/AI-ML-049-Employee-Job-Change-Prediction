@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Batch Prediction</title>
+
+</head>
+
+<body>
+
+    <h1>Batch Employee Prediction</h1>
+
+    <p>Upload a CSV containing all 12 required features.</p>
+
+    <form
+        action="/batch"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <input
+            type="file"
+            name="file"
+            accept=".csv"
+            required
+        >
+
+        <button type="submit">
+            Upload and Predict
+        </button>
+
+    </form>
+
+    <a href="/">Home</a>
+
+</body>
+
+</html>
